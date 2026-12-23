@@ -1,0 +1,6 @@
+/* Self-hosted Inter (latin). Use on any new page: <link rel="stylesheet" href="/fonts/inter.css">
+   then font-family: Inter, "Helvetica Neue", Arial, sans-serif */
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(inter-latin-400.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(inter-latin-500.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(inter-latin-600.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(inter-latin-700.woff2) format('woff2')}
