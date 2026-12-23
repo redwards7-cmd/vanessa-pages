@@ -228,9 +228,21 @@ header{font-size:13px}
 </style>
 <style id="wv2">
 .card{background:#fff!important;border:1.5px solid #C99BE2;box-shadow:0 6px 18px rgba(106,37,144,.08)}
-#clr{position:absolute;left:0;top:0;width:10px;height:10px;z-index:2;pointer-events:none;border-radius:50%;
- background:radial-gradient(closest-side,rgba(255,255,255,.97) 0,rgba(255,255,255,.93) 45%,rgba(255,255,255,.6) 75%,rgba(255,255,255,0) 100%);transition:opacity .4s}
-</style></head>
+#clr{position:absolute;left:0;top:0;width:10px;height:10px;z-index:2;pointer-events:none;background:#fff;border-radius:10px;box-shadow:0 0 calc(var(--fz,50px)*1.5) calc(var(--fz,50px)*.75) #fff;transition:opacity .4s}
+</style><style id="wv3">
+#begin,#begin *,html,body,body *,#vname text{font-family:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif!important}
+#top{background:#fff!important}
+#top::after{background:linear-gradient(#fff,rgba(255,255,255,0))!important;height:44px!important}
+header .tg{color:#5B1F82!important;font-weight:700!important}
+</style><style id="wv4">
+.ltr.slab.hv>polygon{opacity:0!important}
+.ltrc{position:absolute;left:0;top:0;width:100px;height:100px;transform-origin:50% 50%;will-change:transform;z-index:3;pointer-events:none;overflow:visible;backface-visibility:hidden}
+.ltrc{filter:drop-shadow(0 9px 9px rgba(74,26,104,.26))}
+.ltrc.lf{clip-path:inset(-40% 50% -40% -40%)}
+.ltrc.rt{clip-path:inset(-40% -40% -40% 50%)}
+.isopen .ltrc,.closing .ltrc{opacity:0!important}
+</style>
+</head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="gf2" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation=".45" result="bl"/><feSpecularLighting in="bl" surfaceScale="2.6" specularConstant=".75" specularExponent="26" lighting-color="#fff" result="sp"><feDistantLight azimuth="225" elevation="52"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sp2"/></feMerge></filter><filter id="gf" x="-12%" y="-12%" width="128%" height="132%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="bl"/><feSpecularLighting in="bl" surfaceScale="5" specularConstant=".9" specularExponent="24" lighting-color="#fff" result="sp"><feDistantLight azimuth="225" elevation="46"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feMorphology in="SourceAlpha" operator="erode" radius="2.2" result="er"/><feGaussianBlur in="er" stdDeviation="1.8" result="erb"/><feComposite in="SourceAlpha" in2="erb" operator="out" result="edge"/><feFlood flood-color="#fff" flood-opacity=".5"/><feComposite in2="edge" operator="in" result="edgeW"/><feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="sb"/><feOffset in="sb" dx="2.6" dy="3.6" result="so"/><feFlood flood-color="#2d1250" flood-opacity=".3"/><feComposite in2="so" operator="in" result="shd"/><feComponentTransfer in="SourceGraphic" result="sg"><feFuncA type="linear" slope=".88"/></feComponentTransfer><feMerge><feMergeNode in="shd"/><feMergeNode in="sg"/><feMergeNode in="edgeW"/><feMergeNode in="sp2"/></feMerge></filter></defs></svg>
 <style>
@@ -611,14 +623,42 @@ if(location.hash==='#portfolio'){setTimeout(function(){$('pf').click()},60);}
 </script>
 <script>
 (function(){var c=document.createElement('div');c.id='clr';document.getElementById('vbg').appendChild(c);
-function upd(){try{var n=document.getElementById('vname');if(!n){return}
-var r=n.getBoundingClientRect();var W=innerWidth;
-var gl=[].filter.call(document.querySelectorAll('body > svg'),function(s){var b=s.getBoundingClientRect();return b.width>150&&b.width<260&&Math.abs(b.bottom-r.top)<80});
-var top=r.top;gl.forEach(function(s){top=Math.min(top,s.getBoundingClientRect().top)});
-var cx=r.left+r.width/2,cy=(top+r.bottom)/2,hw=Math.max(r.width,gl.length?gl[gl.length-1].getBoundingClientRect().right-gl[0].getBoundingClientRect().left:0)/2;
-var w=Math.min(hw*2+W*.16,W*1.25),h=(r.bottom-top)+Math.min(W*.14,150)*1.4;
-c.style.width=w+'px';c.style.height=h+'px';c.style.transform='translate('+(cx-w/2)+'px,'+(cy-h/2)+'px)';
-c.style.opacity=(r.width>0&&r.bottom>0&&r.top<innerHeight)?1:0}catch(e){}}
+function upd(){try{var n=document.getElementById('vname');if(!n)return;
+var W=innerWidth,r=n.getBoundingClientRect();
+var L=r.left,R=r.right,T=r.top,B=r.bottom;
+[].forEach.call(n.parentElement.querySelectorAll(':scope > svg'),function(s){var b=s.getBoundingClientRect();
+ if(b.width>30&&b.width<320&&b.left>=0&&b.right<=W&&Math.abs(b.bottom-r.top)<90){L=Math.min(L,b.left);R=Math.max(R,b.right);T=Math.min(T,b.top)}});
+var pad=Math.max(16,Math.min(60,W*.04));
+var w=(R-L)+pad*2,h=(B-T)+pad*2;
+c.style.setProperty('--fz',Math.max(26,Math.min(90,W*.055))+'px');c.style.width=w+'px';c.style.height=h+'px';c.style.transform='translate('+(L-pad)+'px,'+(T-pad)+'px)';
+c.style.opacity=(r.width>0&&r.bottom>0&&r.top<innerHeight)?(+getComputedStyle(n).opacity>.5?1:0):0}catch(e){}}
 setInterval(upd,150);addEventListener('resize',upd);upd()})();
-</script></body>
+</script><script id="hinge">
+(function(){
+var ANG=-24,PERS=460;
+function go(){
+ var st=document.getElementById('stage');if(!st)return;
+ var sl=[].slice.call(st.querySelectorAll(':scope > svg.ltr.slab'));if(!sl.length){setTimeout(go,300);return}
+ var set=sl.map(function(o){
+  o.classList.add('hv');
+  function mk(c){var k=o.cloneNode(true);k.setAttribute('class','ltrc '+c);k.setAttribute('aria-hidden','true');k.removeAttribute('tabindex');k.removeAttribute('role');k.removeAttribute('aria-label');
+   [].forEach.call(k.querySelectorAll('[id]'),function(e){e.removeAttribute('id')});
+   k.style.cssText='';o.parentNode.insertBefore(k,o.nextSibling);return k}
+  return {o:o,r:mk('rt'),l:mk('lf')};
+ });
+ var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ function frame(){
+  set.forEach(function(s){
+   var tr=s.o.style.transform||'',op=getComputedStyle(s.o).opacity;
+   s.l.style.transform=tr+' perspective('+PERS+'px) rotateY('+ANG+'deg) scale(1.1)';
+   s.r.style.transform=tr+' perspective('+PERS+'px) rotateY('+(-ANG)+'deg) scale(1.1)';
+   s.l.style.opacity=s.r.style.opacity=op;
+  });
+  if(!rm)requestAnimationFrame(frame)}
+ frame();if(rm)addEventListener('resize',frame);
+}
+if(document.readyState==='complete')go();else addEventListener('load',go);
+})();
+</script>
+</body>
 </html>
