@@ -240,6 +240,8 @@ header{font-size:13px}
   #top.mopen #mbtn i:nth-child(2){opacity:0}
   #top.mopen #mbtn i:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
   #menu{display:none;margin-top:8px}
+  #strip{top:auto!important;bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+  #vname text{fill:#45165F!important;font-weight:700;stroke:#45165F;stroke-width:.22px;paint-order:stroke}
   #top.mopen #menu{display:flex;flex-direction:column;gap:0;border-bottom:0;padding-bottom:4px}
   #top.mopen{box-shadow:0 14px 28px rgba(50,29,61,.14)}
   #menu a{flex:none;text-align:left;padding:14px 4px;font-size:17px;border-top:1px solid var(--line)}
@@ -437,7 +439,7 @@ function layout(){
   var W=stage.clientWidth,H=stage.clientHeight,k,r,has=EVS.length>0,T=topb.offsetHeight+12,bm=20,sw=Math.min(W-32,620),Hs=0;
   if(has){ST.style.width=sw+'px';ST.style.height='auto';ST.style.transform='none';EVS.forEach(function(e,j){paint(j);Hs=Math.max(Hs,ST.offsetHeight);});paint(si);}
   var B=has?Hs+bm+10:16,hintH=hint.offsetHeight;
-  hint.style.bottom=(B+6)+'px';
+  hint.style.bottom=W<700?'calc('+(B+6)+'px + env(safe-area-inset-bottom,0px))':(B+6)+'px';
   /* phase 1: the three initials V T A inside a purple box */
   var aT=T,aB=H-B-hintH-18,s1=Math.max(26,Math.min((W-32)/3.8,(aB-aT)*0.34,0.22*H,170)),sV=(W>=900?0.53:0.62)*Math.max(40,Math.min((W-32)/3.09,362,(aB-aT)*0.94)),pVT=KERN[KS][0]*sV,pTA=KERN[KS][1]*sV,xT=W/2-(pTA-pVT)/2,pad1=s1*0.28,cy1=(aT+aB)/2,cyL=W<700?aT+26+0.4808*sV:cy1,sl=[],slT={x:xT,y:cyL,r:0,s:sV};
   var bx1={x:W/2,y:cy1,w:2*1.12*s1+s1+2*pad1,h:s1+2*pad1};
@@ -465,7 +467,7 @@ function layout(){
   var clw=Math.max(12,Math.min(22,(ocw-48-54)/10));
   for(k=0;k<N;k++)cards[k].style.setProperty('--clw',clw+'px');
   track.style.height=(STATE===2?H+extra:H)+'px';
-  PL={sl:sl,slT:slT,slb:slb,bx:[bx1,bxP,bx2],ln:ln,cd:cd,cp:cp,extra:extra,dock:false,sr:{x:(W-sw)/2,y:H-Hs-bm,w:sw,h:Hs},tr:null,SP:SP,OPN:OPN};
+  PL={sl:sl,slT:slT,slb:slb,bx:[bx1,bxP,bx2],ln:ln,cd:cd,cp:cp,extra:extra,dock:false,sr:{x:(W-sw)/2,y:W<700?0:H-Hs-bm,w:sw,h:Hs},tr:null,SP:SP,OPN:OPN};
   update();setPW();
 }
 
@@ -587,7 +589,7 @@ $('hm').addEventListener('click',function(e){e.preventDefault();if(STATE===2||ST
 var raf=0;
 window.addEventListener('scroll',function(){if(STATE===2)update();},{passive:true});
 window.addEventListener('resize',function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(layout);});
-window.addEventListener('load',layout);
+window.addEventListener('load',layout);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){layout();});
 try{history.scrollRestoration='manual';}catch(e){}
 window.scrollTo(0,0);layout();kick();
 if(location.hash==='#portfolio'){setTimeout(function(){$('pf').click()},60);}
