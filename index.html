@@ -306,7 +306,7 @@ var stage=$('stage'),track=$('track'),hint=$('hint'),topb=$('top'),menu=$('menu'
 var OPEN=true;menu.classList.add('on');
 (function(){var mb=document.getElementById('mbtn');function setM(o){topb.classList.toggle('mopen',o);mb.setAttribute('aria-expanded',o?'true':'false');mb.setAttribute('aria-label',o?'Close menu':'Open menu');}
 mb.addEventListener('click',function(e){e.stopPropagation();setM(!topb.classList.contains('mopen'));});
-menu.addEventListener('click',function(e){if(e.target.closest('a'))setM(false);});
+menu.addEventListener('click',function(e){if(e.target.closest('a'))setM(false);},true);
 document.addEventListener('click',function(e){if(topb.classList.contains('mopen')&&!e.target.closest('#top'))setM(false);});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&topb.classList.contains('mopen')){setM(false);mb.focus();}});
 window.addEventListener('resize',function(){setM(false);});})();
